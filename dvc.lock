@@ -39,12 +39,16 @@ stages:
       size: 16646
     - path: data/processed/train.csv
       hash: md5
-      md5: 545d57502c6643333610f3b68ff55153
-      size: 66563
+      md5: 83c280d22f4625313bd35cd2625c26e4
+      size: 77961
+    - path: data/raw/tickets.csv
+      hash: md5
+      md5: 50b7482ebe15930c1f4c09d1cd69d493
+      size: 95921
     - path: src/train.py
       hash: md5
-      md5: 9ade6ff63f70994eb7a5489af49261d6
-      size: 3090
+      md5: 8097b89e0036f0efb72dc542f35acc8f
+      size: 5429
     params:
       params.yaml:
         train:
@@ -54,8 +58,9 @@ stages:
           ngram_max: 2
           regularization_C: 1.0
           max_iter: 1000
+          dataset_version: v2
     outs:
     - path: models/ticket_router_model.pkl
       hash: md5
-      md5: 9629fbc3413f4353a024158cc8bd0a04
-      size: 86636
+      md5: 74598a38d06c08a95c54b658093abdf6
+      size: 178668

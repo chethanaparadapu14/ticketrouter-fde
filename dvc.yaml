@@ -1,23 +1,23 @@
-
 stages:
   preprocess:
     cmd: python src/preprocess.py
     deps:
-      - src/preprocess.py
-      - data/raw/tickets.csv
+    - src/preprocess.py
+    - data/raw/tickets.csv
+    - data/splits/v1_test_ids.csv
     params:
-      - preprocess
+    - preprocess
     outs:
-      - data/processed/train.csv
-      - data/processed/test.csv
-
+    - data/processed/train.csv
+    - data/processed/test.csv
   train:
     cmd: python src/train.py
     deps:
-      - src/train.py
-      - data/processed/train.csv
-      - data/processed/test.csv
+    - src/train.py
+    - data/processed/train.csv
+    - data/processed/test.csv
+    - data/raw/tickets.csv
     params:
-      - train
+    - train
     outs:
-      - models/ticket_router_model.pkl
+    - models/ticket_router_model.pkl

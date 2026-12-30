@@ -5,17 +5,22 @@ stages:
     deps:
     - path: data/raw/tickets.csv
       hash: md5
-      md5: 4a82d2f1640152c8b40dfb876053e7d8
-      size: 85004
+      md5: 50b7482ebe15930c1f4c09d1cd69d493
+      size: 95921
+    - path: data/splits/v1_test_ids.csv
+      hash: md5
+      md5: 7351eb1581505f867a0081d82d2d54af
+      size: 1210
     - path: src/preprocess.py
       hash: md5
-      md5: 6b3a60a78382c355e2e13f3963e2ed1c
-      size: 1390
+      md5: ed8d4f8d530db6c334493b8276a86cea
+      size: 2073
     params:
       params.yaml:
         preprocess:
           test_size: 0.2
           random_state: 42
+          split_mode: fixed
     outs:
     - path: data/processed/test.csv
       hash: md5
@@ -23,8 +28,8 @@ stages:
       size: 16646
     - path: data/processed/train.csv
       hash: md5
-      md5: 545d57502c6643333610f3b68ff55153
-      size: 66563
+      md5: 83c280d22f4625313bd35cd2625c26e4
+      size: 77961
   train:
     cmd: python src/train.py
     deps:

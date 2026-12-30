@@ -12,6 +12,7 @@ with open(ROOT / "params.yaml") as f:
 
 INPUT_FILE = ROOT / "data/raw/tickets.csv"
 OUTPUT_DIR = ROOT / "data/processed"
+FIXED_TEST_FILE = ROOT / "data/splits/v1_test_ids.csv"
 
 
 def clean_text(text):
@@ -23,6 +24,7 @@ def clean_text(text):
 
 
 def main():
+
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_csv(INPUT_FILE)
@@ -38,11 +40,31 @@ def main():
 
     config = params["preprocess"]
 
-    train_df, test_df = train_test_split(
-        df,
-        test_size=config["test_size"],
-        random_state=config["random_state"],
-        stratify=df["queue"]
+    if config.get("split_mode") == "fixed":
+
+        fixed_ids = pd.read_csv(FIXED_TEST_FILE)["ticket_id"].tolist()
+
+        assert len(fixed_ids) == 120
+        assert len(set(fixed_ids)) == 120
+        assert set(fixed_ids).issubset(set(df["ticket_id"]))
+
+        test_df = df.set_index("ticket_id").loc[fixed_ids].reset_index()
+
+        train_df = df[
+            ~df["ticket_id"].isin(fixed_ids)
+        ].copy()
+
+    else:
+
+        train_df, test_df = train_test_split(
+            df,
+            test_size=config["test_size"],
+            random_state=config["random_state"],
+            stratify=df["queue"]
+        )
+
+    assert set(train_df["ticket_id"]).isdisjoint(
+        set(test_df["ticket_id"])
     )
 
     train_df.to_csv(OUTPUT_DIR / "train.csv", index=False)
@@ -52,6 +74,9 @@ def main():
     print("Total records:", len(df))
     print("Training records:", len(train_df))
     print("Testing records:", len(test_df))
+
+    print("\nTraining distribution:")
+    print(train_df["queue"].value_counts())
 
 
 if __name__ == "__main__":

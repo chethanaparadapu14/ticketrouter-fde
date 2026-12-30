@@ -1,8 +1,7 @@
-
 preprocess:
   test_size: 0.2
   random_state: 42
-
+  split_mode: fixed
 train:
   algorithm: LogisticRegression
   max_features: 5000
@@ -10,3 +9,4 @@ train:
   ngram_max: 2
   regularization_C: 1.0
   max_iter: 1000
+  dataset_version: v2
